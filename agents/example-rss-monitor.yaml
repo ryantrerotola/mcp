@@ -1,0 +1,33 @@
+name: arxiv-agents
+description: Monitors arXiv RSS feed for papers about autonomous agents
+enabled: false  # Enable and customize before use
+schedule: "0 8 * * 1-5"  # Weekdays at 8am
+
+source:
+  type: rss
+  url: https://rss.arxiv.org/rss/cs.AI
+  maxItems: 20
+
+prompt: |
+  You are monitoring the arXiv cs.AI RSS feed for papers about autonomous agents,
+  multi-agent systems, or tool-using LLMs.
+
+  Review the paper titles and summaries. Notify me about papers that:
+  - Propose new architectures for autonomous agents
+  - Present benchmarks or evaluations of agent capabilities
+  - Introduce novel approaches to agent planning, memory, or tool use
+  - Discuss safety or alignment of autonomous systems
+
+  Skip papers that are purely theoretical with no practical relevance,
+  or that are incremental improvements on well-known approaches.
+
+  For each paper worth notifying about, include the title, authors if available,
+  and a one-sentence summary of why it's interesting.
+
+notifications:
+  - type: email
+    to: you@example.com
+    subject: "arXiv Alert: {name}"
+
+guardrails:
+  maxContentLength: 40000

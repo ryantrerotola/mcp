@@ -1,0 +1,31 @@
+name: hacker-news-top
+description: Monitors Hacker News front page for AI-related stories
+enabled: true
+schedule: "0 */2 * * *"  # Every 2 hours
+
+source:
+  type: web-page
+  url: https://news.ycombinator.com
+  selector: ".titleline > a"
+
+prompt: |
+  You are monitoring Hacker News for stories related to AI, machine learning,
+  LLMs, or autonomous agents.
+
+  Look through the story titles and identify any that are about:
+  - Major AI model releases or breakthroughs
+  - Significant AI regulation or policy changes
+  - Notable AI safety research
+  - New autonomous agent frameworks or tools
+
+  Only notify me if you find something genuinely significant — not routine
+  product updates or minor news. I'd rather miss something borderline than
+  get flooded with noise.
+
+notifications:
+  - type: email
+    to: you@example.com
+    subject: "HN Alert: {name}"
+
+guardrails:
+  maxContentLength: 30000
